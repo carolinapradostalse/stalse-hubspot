@@ -6,7 +6,6 @@ import ButtonNext from "../components/ButtonNext";
 import Image from "next/image";
 import etapa from "@/../public/2-de-2.png"
 
-
 export default function PerguntasPage() {
     const router = useRouter();
     const [step, setStep] = useState(1);

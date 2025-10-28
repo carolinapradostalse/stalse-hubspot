@@ -3,6 +3,7 @@ import facebookIcon from "@/../public/facebook.png"
 import linkedinIcon from "@/../public/linkedin.png"
 import instagramIcon from "@/../public/instagram.png"
 import Image from "next/image";
+import Link from "next/link";
 
 export default function QuizFinalizadoPage() {
     return (
@@ -31,9 +32,9 @@ export default function QuizFinalizadoPage() {
                     Nos acompanhe nas redes sociais
                 </p>
                 <div className="flex gap-3 mt-3">
-                    <Image src={facebookIcon} alt="Facebook" className="cursor-pointer" />
-                    <Image src={instagramIcon} alt="Instagram" className="cursor-pointer" />
-                    <Image src={linkedinIcon} alt="LinkedIn" className="cursor-pointer" />
+                    <Link href="https://www.facebook.com/stalseanalytics/"><Image src={facebookIcon} alt="Facebook" className="cursor-pointer" /></Link>
+                    <Link href="https://www.instagram.com/stalseanalytics/"><Image src={instagramIcon} alt="Instagram" className="cursor-pointer" /></Link>
+                    <Link href="https://www.linkedin.com/company/stalseanalytics/"><Image src={linkedinIcon} alt="LinkedIn" className="cursor-pointer" /></Link>
                 </div>
             </div>
 

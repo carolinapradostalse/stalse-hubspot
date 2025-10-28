@@ -4,6 +4,8 @@ import { useRouter } from "next/navigation";
 import ButtonBack from "../components/ButtonBack";
 import ButtonNext from "../components/ButtonNext";
 import { useState } from "react";
+import etapa from "@/../public/1-de-2.png"
+import Image from "next/image";
 
 export default function CadastroPage() {
     const router = useRouter();
@@ -18,7 +20,7 @@ export default function CadastroPage() {
                     <p className="font-light text-sm text-gray-500">Dados pessoais</p>
                 </div>
                 <div>
-                    1 de 2
+                    <Image src={etapa} alt="Etapa 1 de 2" />
                 </div>
             </div>
             <div className="bg-gray-100 rounded-xl p-3 py-5 mt-10">
@@ -61,7 +63,7 @@ export default function CadastroPage() {
                             <div className="block text-xs font-semibold text-gray-900 mb-1">
                                 Você faz parte de uma empresa?
                             </div>
-                            <div className="flex gap-1">
+                            <div className="flex items-center gap-1">
                                 <input
                                     type="checkbox"
                                     id="empresa_sim"
@@ -69,7 +71,8 @@ export default function CadastroPage() {
                                     value="sim"
                                     checked={empresa === true}
                                     onChange={() => setEmpresa(true)}
-                                    className=""
+                                    className="bg-white mt-0.5 accent-(--orange) rounded-sm appearance-none min-w-4 min-h-4 border checked:bg-(--orange) checked:border-(--orange) relative checked:after:content-['✓'] checked:after:text-white checked:after:text-xs checked:after:absolute checked:after:top-0 checked:after:left-0.5"
+
                                 />
                                 <span className="text-xs">Sim</span>
 
@@ -80,7 +83,8 @@ export default function CadastroPage() {
                                     value="nao"
                                     checked={empresa === false}
                                     onChange={() => setEmpresa(false)}
-                                    className="ml-5"
+                                    className="ml-3 bg-white mt-0.5 accent-(--orange) rounded-sm appearance-none min-w-4 min-h-4 border checked:bg-(--orange) checked:border-(--orange) relative checked:after:content-['✓'] checked:after:text-white checked:after:text-xs checked:after:absolute checked:after:top-0 checked:after:left-0.5"
+
                                 />
                                 <span className="text-xs">Não</span>
                             </div>
@@ -88,7 +92,7 @@ export default function CadastroPage() {
 
 
 
-                        {empresa && 
+                        {empresa &&
                             <div>
                                 <label htmlFor="nome_empresa" className="block text-xs font-semibold text-gray-900 mb-1">
                                     Qual a sua empresa?
@@ -111,20 +115,24 @@ export default function CadastroPage() {
                 <div className="block text-xs font-semibold text-gray-900 mb-1">
                     Aceita receber comunicações
                 </div>
-                <div className="flex gap-1">
+                <div className="flex items-center gap-1">
                     <input
-                        type="checkbox"
-                        id="comunicacao"
-                        name="sim"
-                        className=""
+                        type="radio"
+                        id="comunicacao_sim"
+                        name="comunicacao"
+                        value="sim"
+                        className="bg-white mt-0.5 accent-(--orange) rounded-sm appearance-none min-w-4 min-h-4 border checked:bg-(--orange) checked:border-(--orange) relative checked:after:content-['✓'] checked:after:text-white checked:after:text-xs checked:after:absolute checked:after:top-0 checked:after:left-0.5"
+
                     />
                     <span className="text-xs">Sim</span>
 
                     <input
-                        type="checkbox"
-                        id="comunicacao"
-                        name="nao"
-                        className="ml-5"
+                        type="radio"
+                        id="comunicacao_nao"
+                        name="comunicacao"
+                        value="nao"
+                        className="ml-3 bg-white mt-0.5 accent-(--orange) rounded-sm appearance-none min-w-4 min-h-4 border checked:bg-(--orange) checked:border-(--orange) relative checked:after:content-['✓'] checked:after:text-white checked:after:text-xs checked:after:absolute checked:after:top-0 checked:after:left-0.5"
+
                     />
                     <span className="text-xs">Não</span>
                 </div>

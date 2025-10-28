@@ -1,7 +1,13 @@
+"use client";
+
+import { useRouter } from "next/navigation";
 import ButtonBack from "../components/ButtonBack";
 import ButtonNext from "../components/ButtonNext";
+import { useState } from "react";
 
 export default function CadastroPage() {
+    const router = useRouter();
+    const [empresa, setEmpresa] = useState(false);
     return (
         <div>
             <div className="flex justify-between items-center">
@@ -58,16 +64,22 @@ export default function CadastroPage() {
                             <div className="flex gap-1">
                                 <input
                                     type="checkbox"
-                                    id="empresa"
-                                    name="sim"
+                                    id="empresa_sim"
+                                    name="empresa"
+                                    value="sim"
+                                    checked={empresa === true}
+                                    onChange={() => setEmpresa(true)}
                                     className=""
                                 />
                                 <span className="text-xs">Sim</span>
 
                                 <input
                                     type="checkbox"
-                                    id="empresa"
-                                    name="nao"
+                                    id="empresa_nao"
+                                    name="empresa"
+                                    value="nao"
+                                    checked={empresa === false}
+                                    onChange={() => setEmpresa(false)}
                                     className="ml-5"
                                 />
                                 <span className="text-xs">Não</span>
@@ -75,20 +87,22 @@ export default function CadastroPage() {
                         </div>
 
 
-                        <div>
-                            <label htmlFor="nome_empresa" className="block text-xs font-semibold text-gray-900 mb-1">
-                                Qual a sua empresa?
-                            </label>
-                            <input
-                                placeholder="Insira o nome da sua empresa"
-                                type="text"
-                                id="nome_empresa"
-                                name="nome_empresa"
-                                required
-                                className="w-full px-3 text-sm py-2 bg-white border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-orange-500 focus:border-transparent"
-                            />
-                        </div>
 
+                        {empresa && 
+                            <div>
+                                <label htmlFor="nome_empresa" className="block text-xs font-semibold text-gray-900 mb-1">
+                                    Qual a sua empresa?
+                                </label>
+                                <input
+                                    placeholder="Insira o nome da sua empresa"
+                                    type="text"
+                                    id="nome_empresa"
+                                    name="nome_empresa"
+                                    required
+                                    className="w-full px-3 text-sm py-2 bg-white border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-orange-500 focus:border-transparent"
+                                />
+                            </div>
+                        }
                     </div>
                 </form>
             </div>
@@ -117,8 +131,8 @@ export default function CadastroPage() {
             </div>
 
             <div className="flex justify-between items-center mt-10 gap-5">
-                <div className="w-full"><ButtonBack /></div>
-                <div className="w-full text-xs"><ButtonNext>Seguir</ButtonNext></div>
+                <div className="w-full"><ButtonBack onClick={() => router.back()} /></div>
+                <div className="w-full text-xs"><ButtonNext onClick={() => router.push('/perguntas')}>Seguir</ButtonNext></div>
             </div>
 
 
@@ -132,8 +146,6 @@ export default function CadastroPage() {
                     </svg>
                 </div>
             </div>
-
         </div>
-
     )
 }

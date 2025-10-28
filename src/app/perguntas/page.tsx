@@ -1,7 +1,11 @@
+"use client";
+import { useRouter } from "next/navigation";
 import ButtonBack from "../components/ButtonBack";
 import ButtonNext from "../components/ButtonNext";
 
 export default function PerguntasPage() {
+    const router = useRouter();
+
     return (
         <div>
             <div className="flex justify-between items-center">
@@ -83,7 +87,7 @@ export default function PerguntasPage() {
                 </div> */}
 
 
-                 {/* <div className="mt-2 step3">
+                {/* <div className="mt-2 step3">
                     <div className="flex justify-between items-center py-2">
                         <div className="font-semibold text-base text-(--orange)">
                             03 de 04
@@ -123,7 +127,7 @@ export default function PerguntasPage() {
                     <div className="rounded-lg bg-gray-300 w-full h-2"></div>
 
                     <p className="font-semibold text-sm mt-5">
-                     Qual dessas frases representa uma boa cultura de dados em uma empresa?*
+                        Qual dessas frases representa uma boa cultura de dados em uma empresa?*
                     </p>
                     <div>
                         <ul className="flex gap-3 flex-col text-xs mt-5">
@@ -145,7 +149,7 @@ export default function PerguntasPage() {
             </div>
 
             <div className="flex justify-between items-center mt-10 gap-5">
-                <div className="w-full"><ButtonBack /></div>
+                <div className="w-full"><ButtonBack onClick={() => router.back()} /></div>
                 <div className="w-full text-xs"><ButtonNext>Próxima</ButtonNext></div>
             </div>
 

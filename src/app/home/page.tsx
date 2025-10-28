@@ -1,8 +1,14 @@
+"use client";
+
 import Image from 'next/image';
 import picto from '@/../public/pictograma.svg';
 import ButtonNext from '../components/ButtonNext';
+import { useRouter } from 'next/navigation';
 
 export default function HomePage() {
+
+    const router = useRouter();
+
     return (
             <div>
                 <h2 className="font-semibold mb-2">
@@ -39,7 +45,7 @@ export default function HomePage() {
                     </li>
                 </ul>
                 <div className="mt-10 text-base">
-                    <ButtonNext>Começar</ButtonNext>
+                    <ButtonNext onClick={() => router.push('/cadastro')}>Começar</ButtonNext>
                 </div>
             </div>
     )

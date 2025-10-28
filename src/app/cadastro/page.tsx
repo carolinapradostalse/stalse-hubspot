@@ -1,0 +1,139 @@
+import ButtonBack from "../components/ButtonBack";
+import ButtonNext from "../components/ButtonNext";
+
+export default function CadastroPage() {
+    return (
+        <div>
+            <div className="flex justify-between items-center">
+                <div>
+                    <h2 className="text-(--orange) font-semibold text-lg">
+                        Cadastro
+                    </h2>
+                    <p className="font-light text-sm text-gray-500">Dados pessoais</p>
+                </div>
+                <div>
+                    1 de 2
+                </div>
+            </div>
+            <div className="bg-gray-100 rounded-xl p-3 py-5 mt-10">
+                <h2 className="font-semibold">
+                    Perfil
+                </h2>
+                <p>
+                    Queremos saber um pouco mais sobre você
+                </p>
+
+                <form action="">
+                    <div className="mt-6 space-y-4">
+                        <div>
+                            <label htmlFor="nome" className="block text-xs font-semibold text-gray-900 mb-1">
+                                Nome completo*
+                            </label>
+                            <input
+                                placeholder="Insira seu nome"
+                                type="text"
+                                id="nome"
+                                name="nome"
+                                required
+                                className="w-full px-3 text-sm py-2 bg-white border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-orange-500 focus:border-transparent"
+                            />
+                        </div>
+                        <div>
+                            <label htmlFor="email" className="block text-xs font-semibold text-gray-900 mb-1">
+                                E-mail*
+                            </label>
+                            <input
+                                placeholder="seunome@email.com"
+                                type="email"
+                                id="email"
+                                name="email"
+                                required
+                                className="w-full px-3 text-sm py-2 bg-white border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-orange-500 focus:border-transparent"
+                            />
+                        </div>
+                        <div>
+                            <div className="block text-xs font-semibold text-gray-900 mb-1">
+                                Você faz parte de uma empresa?
+                            </div>
+                            <div className="flex gap-1">
+                                <input
+                                    type="checkbox"
+                                    id="empresa"
+                                    name="sim"
+                                    className=""
+                                />
+                                <span className="text-xs">Sim</span>
+
+                                <input
+                                    type="checkbox"
+                                    id="empresa"
+                                    name="nao"
+                                    className="ml-5"
+                                />
+                                <span className="text-xs">Não</span>
+                            </div>
+                        </div>
+
+
+                        <div>
+                            <label htmlFor="nome_empresa" className="block text-xs font-semibold text-gray-900 mb-1">
+                                Qual a sua empresa?
+                            </label>
+                            <input
+                                placeholder="Insira o nome da sua empresa"
+                                type="text"
+                                id="nome_empresa"
+                                name="nome_empresa"
+                                required
+                                className="w-full px-3 text-sm py-2 bg-white border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-orange-500 focus:border-transparent"
+                            />
+                        </div>
+
+                    </div>
+                </form>
+            </div>
+
+            <div className="mt-5">
+                <div className="block text-xs font-semibold text-gray-900 mb-1">
+                    Aceita receber comunicações
+                </div>
+                <div className="flex gap-1">
+                    <input
+                        type="checkbox"
+                        id="comunicacao"
+                        name="sim"
+                        className=""
+                    />
+                    <span className="text-xs">Sim</span>
+
+                    <input
+                        type="checkbox"
+                        id="comunicacao"
+                        name="nao"
+                        className="ml-5"
+                    />
+                    <span className="text-xs">Não</span>
+                </div>
+            </div>
+
+            <div className="flex justify-between items-center mt-10 gap-5">
+                <div className="w-full"><ButtonBack /></div>
+                <div className="w-full text-xs"><ButtonNext>Seguir</ButtonNext></div>
+            </div>
+
+
+            <div className="flex gap-2 items-center justify-center mt-10">
+                <div>
+                    <p className="text-xs font-semibold">Acessar politicas de privacidade</p>
+                </div>
+                <div>
+                    <svg width="15" height="15" viewBox="0 0 15 15" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M1.50646 14.1667C1.08549 14.1667 0.729167 14.0208 0.4375 13.7292C0.145833 13.4375 0 13.0812 0 12.6602V1.50646C0 1.08549 0.145833 0.729167 0.4375 0.4375C0.729167 0.145833 1.08549 0 1.50646 0H6.76271V1.25H1.50646C1.44229 1.25 1.38354 1.27674 1.33021 1.33021C1.27674 1.38354 1.25 1.44229 1.25 1.50646V12.6602C1.25 12.7244 1.27674 12.7831 1.33021 12.8365C1.38354 12.8899 1.44229 12.9167 1.50646 12.9167H12.6602C12.7244 12.9167 12.7831 12.8899 12.8365 12.8365C12.8899 12.7831 12.9167 12.7244 12.9167 12.6602V7.40396H14.1667V12.6602C14.1667 13.0812 14.0208 13.4375 13.7292 13.7292C13.4375 14.0208 13.0812 14.1667 12.6602 14.1667H1.50646ZM5.18271 9.86208L4.30458 8.98396L12.0385 1.25H8.75V0H14.1667V5.41667H12.9167V2.12813L5.18271 9.86208Z" fill="#1C1B1F" />
+                    </svg>
+                </div>
+            </div>
+
+        </div>
+
+    )
+}

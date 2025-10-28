@@ -1,159 +1,161 @@
 "use client";
 import { useRouter } from "next/navigation";
+import { useState } from "react";
 import ButtonBack from "../components/ButtonBack";
 import ButtonNext from "../components/ButtonNext";
 
 export default function PerguntasPage() {
-    const router = useRouter();
+  const router = useRouter();
+  const [step, setStep] = useState(1);
+  const totalSteps = 4;
+
+  const [answers, setAnswers] = useState<{ [key: number]: string }>({});
+
+  const handleOptionSelect = (stepNumber: number, option: string) => {
+    setAnswers((prev) => ({
+      ...prev,
+      [stepNumber]: option,
+    }));
+  };
+
+  const handleNext = () => {
+    if (!answers[step]) return;
+
+    if (step < totalSteps) {
+      setStep(step + 1);
+    } else {
+      router.push("/quizFinalizado");
+    }
+  };
+
+  const handleBack = () => {
+    if (step > 1) {
+      setStep(step - 1);
+    } else {
+      router.back();
+    }
+  };
+
+  const renderStep = () => {
+    const questionData = [
+      {
+        title: "Quantos dados são gerados no mundo todos os dias (em média)?*",
+        options: [
+          "O equivalente a 1 milhão de filmes em HD",
+          "O equivalente a 300 milhões de filmes em HD",
+          "O equivalente a 1 bilhão de filmes em HD",
+          "Nenhum, os dados somem no ar",
+        ],
+        progress: "25%",
+      },
+      {
+        title: "O que é Big Data?*",
+        options: [
+          "Um programa de TV sobre tecnologia",
+          "Um grande volume de dados que precisa ser processado e analisado",
+          "Um tipo de banco digital",
+          "Um erro de digitação de “Big Date”",
+        ],
+        progress: "50%",
+      },
+      {
+        title: "Para que serve a Inteligência Artificial quando falamos de dados?*",
+        options: [
+          "Para analisar grandes volumes de informações e gerar insights",
+          "Para criar memes automáticos",
+          "Para enviar spam",
+          "Para prever o futuro com magia",
+        ],
+        progress: "75%",
+      },
+      {
+        title:
+          "Qual dessas frases representa uma boa cultura de dados em uma empresa?*",
+        options: [
+          "“Decidimos com base no que achamos.”",
+          "“Decidimos com base no que os dados mostram.”",
+          "“Não precisamos de números, só de sorte.”",
+          "“Vamos ver o que dá.”",
+        ],
+        progress: "100%",
+      },
+    ];
+
+    const current = questionData[step - 1];
 
     return (
-        <div>
-            <div className="flex justify-between items-center">
-                <div>
-                    <h2 className="text-(--orange) font-semibold text-lg">
-                        Quiz
-                    </h2>
-                    <p className="font-light text-sm text-gray-500">Responda para pontuar</p>
-                </div>
-                <div>
-                    1 de 4
-                </div>
-            </div>
-            <div className="bg-gray-100 rounded-xl p-3 py-5 mt-10">
-                <h2 className="font-semibold">
-                    O quanto você entende sobre o mundo de dados?
-                </h2>
-
-
-                {/* <div className="mt-2 step1">
-                    <div className="flex justify-between items-center py-2">
-                        <div className="font-semibold text-base text-(--orange)">
-                            01 de 04
-                        </div>
-                        <div className="text-sm text-gray-500">25% completo</div>
-                    </div>
-                    <div className="rounded-lg bg-gray-300 w-full h-2"></div>
-
-                    <p className="font-semibold text-sm mt-5">
-                        Quantos dados são gerados no mundo todos os dias (em média)?*
-                    </p>
-                    <div>
-                        <ul className="flex gap-3 flex-col text-xs mt-5">
-                            <li className="flex gap-2 items-start">
-                                A) <input type="checkbox" /> O equivalente a 1 milhão de filmes em HD
-                            </li>
-                            <li className="flex gap-2 items-start">
-                                B) <input type="checkbox" /> O equivalente a 300 milhões de filmes em HD
-                            </li>
-                            <li className="flex gap-2 items-start">
-                                C) <input type="checkbox" /> O equivalente a 1 bilhão de filmes em HD
-                            </li>
-                            <li className="flex gap-2 items-start">
-                                D) <input type="checkbox" /> Nenhum, os dados somem no ar
-                            </li>
-                        </ul>
-                    </div>
-                </div> */}
-
-
-                {/* <div className="mt-2 step2">
-                    <div className="flex justify-between items-center py-2">
-                        <div className="font-semibold text-base text-(--orange)">
-                            02 de 04
-                        </div>
-                        <div className="text-sm text-gray-500">50% completo</div>
-                    </div>
-                    <div className="rounded-lg bg-gray-300 w-full h-2"></div>
-
-                    <p className="font-semibold text-sm mt-5">
-                       O que é Big Data?*
-                    </p>
-                    <div>
-                        <ul className="flex gap-3 flex-col text-xs mt-5">
-                            <li className="flex gap-2 items-start">
-                                A) <input type="checkbox" /> Um programa de TV sobre tecnologia
-                            </li>
-                            <li className="flex gap-2 items-start">
-                                B) <input type="checkbox" /> Um grande volume de dados que precisa ser processado e analisado
-                            </li>
-                            <li className="flex gap-2 items-start">
-                                C) <input type="checkbox" /> Um tipo de banco digital
-                            </li>
-                            <li className="flex gap-2 items-start">
-                                D) <input type="checkbox" /> Um erro de digitação de “Big Date”
-                            </li>
-                        </ul>
-                    </div>
-                </div> */}
-
-
-                {/* <div className="mt-2 step3">
-                    <div className="flex justify-between items-center py-2">
-                        <div className="font-semibold text-base text-(--orange)">
-                            03 de 04
-                        </div>
-                        <div className="text-sm text-gray-500">75% completo</div>
-                    </div>
-                    <div className="rounded-lg bg-gray-300 w-full h-2"></div>
-
-                    <p className="font-semibold text-sm mt-5">
-                     Para que serve a Inteligência Artificial quando falamos de dados?*
-                    </p>
-                    <div>
-                        <ul className="flex gap-3 flex-col text-xs mt-5">
-                            <li className="flex gap-2 items-start">
-                                A) <input type="checkbox" /> Para analisar grandes volumes de informações e gerar insights
-                            </li>
-                            <li className="flex gap-2 items-start">
-                                B) <input type="checkbox" /> Para criar memes automáticos
-                            </li>
-                            <li className="flex gap-2 items-start">
-                                C) <input type="checkbox" /> Para enviar spam
-                            </li>
-                            <li className="flex gap-2 items-start">
-                                D) <input type="checkbox" /> Para prever o futuro com magia
-                            </li>
-                        </ul>
-                    </div>
-                </div> */}
-
-                <div className="mt-2 step4">
-                    <div className="flex justify-between items-center py-2">
-                        <div className="font-semibold text-base text-(--orange)">
-                            04 de 04
-                        </div>
-                        <div className="text-sm text-gray-500">100% completo</div>
-                    </div>
-                    <div className="rounded-lg bg-gray-300 w-full h-2"></div>
-
-                    <p className="font-semibold text-sm mt-5">
-                        Qual dessas frases representa uma boa cultura de dados em uma empresa?*
-                    </p>
-                    <div>
-                        <ul className="flex gap-3 flex-col text-xs mt-5">
-                            <li className="flex gap-2 items-start">
-                                A) <input type="checkbox" /> “Decidimos com base no que achamos.”
-                            </li>
-                            <li className="flex gap-2 items-start">
-                                B) <input type="checkbox" /> “Decidimos com base no que os dados mostram.”
-                            </li>
-                            <li className="flex gap-2 items-start">
-                                C) <input type="checkbox" /> “Não precisamos de números, só de sorte.”
-                            </li>
-                            <li className="flex gap-2 items-start">
-                                D) <input type="checkbox" /> “Vamos ver o que dá.”
-                            </li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-
-            <div className="flex justify-between items-center mt-10 gap-5">
-                <div className="w-full"><ButtonBack onClick={() => router.back()} /></div>
-                <div className="w-full text-xs"><ButtonNext>Próxima</ButtonNext></div>
-            </div>
-
-
+      <div className="mt-2">
+        <div className="flex justify-between items-center py-2">
+          <div className="font-semibold text-base text-(--orange)">
+            {String(step).padStart(2, "0")} de {String(totalSteps).padStart(2, "0")}
+          </div>
+          <div className="text-sm text-gray-500">{current.progress} completo</div>
         </div>
-    )
+
+        <div className="rounded-lg bg-gray-300 w-full h-2"></div>
+
+        <p className="font-semibold text-sm mt-5">{current.title}</p>
+
+        <ul className="flex gap-3 flex-col text-xs mt-5">
+          {current.options.map((option, idx) => {
+            const letter = String.fromCharCode(65 + idx);
+            const checked = answers[step] === letter;
+            return (
+              <li key={idx} className="flex gap-2 items-start">
+                <label className="flex gap-2 items-start cursor-pointer">
+                  <span className="w-4">{letter})</span>
+                 <input
+                    type="checkbox"
+                    checked={checked}
+                    onChange={() => handleOptionSelect(step, letter)}
+                    className="mt-0.5 accent-(--orange) rounded-sm appearance-none min-w-4 min-h-4 border checked:bg-(--orange) checked:border-(--orange) relative checked:after:content-['✓'] checked:after:text-white checked:after:text-xs checked:after:absolute checked:after:top-0 checked:after:left-0.5"
+                /> {option}
+                </label>
+              </li>
+            );
+          })}
+        </ul>
+      </div>
+    );
+  };
+
+  return (
+    <div>
+      <div className="flex justify-between items-center">
+        <div>
+          <h2 className="text-(--orange) font-semibold text-lg">Quiz</h2>
+          <p className="font-light text-sm text-gray-500">
+            Responda para pontuar
+          </p>
+        </div>
+        <div>
+          {step} de {totalSteps}
+        </div>
+      </div>
+
+      <div className="bg-gray-100 rounded-xl p-3 py-5 mt-10">
+        <h2 className="font-semibold">
+          O quanto você entende sobre o mundo de dados?
+        </h2>
+
+        {renderStep()}
+      </div>
+
+      <div className="flex justify-between items-center mt-10 gap-5">
+        <div className="w-full">
+          <ButtonBack onClick={handleBack} />
+        </div>
+        <div className="w-full text-xs">
+          <ButtonNext
+            onClick={handleNext}
+            className={`${
+              !answers[step] ? "opacity-50 cursor-not-allowed" : ""
+            }`}
+          >
+            {step === totalSteps ? "Finalizar" : "Próxima"}
+          </ButtonNext>
+        </div>
+      </div>
+    </div>
+  );
 }

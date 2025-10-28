@@ -25,7 +25,7 @@ export default function RootLayout({
           <div className="border-b border-b-gray-100 py-5 flex items-center justify-center">
             <Image src={logo} alt="Logo Stalse" width={140} />
           </div>
-          <div className="px-4 py-10 h-screen">
+          <div className="px-4 py-10">
             {children}
           </div>
         </div>

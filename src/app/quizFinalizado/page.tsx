@@ -4,10 +4,14 @@ import linkedinIcon from "@/../public/linkedin.png"
 import instagramIcon from "@/../public/instagram.png"
 import Image from "next/image";
 import Link from "next/link";
+import gifAnimado from "@/../public/gif-finalizado.gif";
 
 export default function QuizFinalizadoPage() {
     return (
         <div className="flex h-full flex-col justify-center">
+            <div>
+                <Image src={gifAnimado} alt="Quiz Finalizado" className="mx-auto mb-5 w-48 h-48" />
+            </div>
             <h2 className="font-semibold">
                 Obrigada por participar!
             </h2>

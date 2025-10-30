@@ -1,7 +1,7 @@
 "use client";
 
 import Image from 'next/image';
-import picto from '@/../public/pictograma.svg';
+import picto from '@/../public/picto.svg';
 import ButtonNext from '../components/ButtonNext';
 import { useRouter } from 'next/navigation';
 

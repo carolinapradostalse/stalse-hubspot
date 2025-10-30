@@ -49,6 +49,7 @@ export default function PerguntasPage() {
                     "Nenhum, os dados somem no ar",
                 ],
                 progress: "25%",
+                pontos: 25,
             },
             {
                 title: "O que é Big Data?*",
@@ -59,6 +60,7 @@ export default function PerguntasPage() {
                     "Um erro de digitação de “Big Date”",
                 ],
                 progress: "50%",
+                pontos: 25,
             },
             {
                 title: "Para que serve a Inteligência Artificial quando falamos de dados?*",
@@ -69,6 +71,7 @@ export default function PerguntasPage() {
                     "Para prever o futuro com magia",
                 ],
                 progress: "75%",
+                pontos: 25,
             },
             {
                 title:
@@ -80,6 +83,7 @@ export default function PerguntasPage() {
                     "“Vamos ver o que dá.”",
                 ],
                 progress: "100%",
+                pontos: 25,
             },
         ];
 
@@ -94,7 +98,9 @@ export default function PerguntasPage() {
                     <div className="text-sm text-gray-500">{current.progress} completo</div>
                 </div>
 
-                <div className="rounded-lg bg-gray-300 w-full h-2"></div>
+                <div className={`rounded-lg bg-gray-300 w-full h-2`}>
+                    <div style={{ width: current.progress }} className={`bg-(--orange) h-full rounded-lg`}></div>
+                </div>
 
                 <p className="font-semibold text-sm mt-5">{current.title}</p>
 
@@ -136,7 +142,7 @@ export default function PerguntasPage() {
             </div>
 
             <div className="bg-gray-100 rounded-xl p-3 py-5 mt-10">
-                <h2 className="font-semibold">
+                <h2 className="font-semibold text-gray-600">
                     O quanto você entende sobre o mundo de dados?
                 </h2>
 

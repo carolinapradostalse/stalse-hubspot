@@ -74,7 +74,30 @@ export default function PerguntasPage() {
     }));
   };
 
-  const handleNext = () => {
+  const sendToHubspot = async (properties: { [key: string]: any }) => {
+    try {
+      const response = await fetch("/api/hubspot", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ properties })
+      });
+
+      const data = await response.json();
+
+      if (!response.ok) {
+        console.error("Erro ao enviar para HubSpot:", data.error);
+        return false;
+      }
+
+      console.log("Contato criado no HubSpot:", data);
+      return true;
+    } catch (err) {
+      console.error("Erro ao enviar para HubSpot:", err);
+      return false;
+    }
+  };
+
+  const handleNext = async () => {
     if (!answers[step]) return;
 
     if (step < totalSteps) {
@@ -82,8 +105,8 @@ export default function PerguntasPage() {
       return;
     }
 
+    // Calcula a pontuação
     let totalScore = 0;
-
     questionData.forEach((question, index) => {
       const userAnswer = answers[index + 1];
       if (userAnswer === question.correct) {
@@ -91,6 +114,7 @@ export default function PerguntasPage() {
       }
     });
 
+    // Busca os dados do cadastro
     let cadastroRaw: string | null = null;
     try {
       cadastroRaw = localStorage.getItem("cadastroData");
@@ -104,64 +128,55 @@ export default function PerguntasPage() {
       try {
         const parsed = JSON.parse(cadastroRaw);
 
+        // Se o parsed for um objeto válido
         if (parsed && typeof parsed === "object") {
-          if (parsed.properties && typeof parsed.properties === "object") {
-            properties = { ...parsed.properties };
-          } else {
-            properties = {
-              email: parsed.email || "",
-              empresa:
-                typeof parsed.empresa === "boolean"
-                  ? parsed.empresa
-                    ? "Sim"
-                    : "Não"
-                  : parsed.empresa || "",
-              nome_empresa: parsed.nome_empresa || parsed.company || "",
-              comunicacao: parsed.comunicacao || "",
-              termos: parsed.termos || "",
-            };
+          properties = {
+            email: parsed.email || "",
+            empresa:
+              typeof parsed.empresa === "boolean"
+                ? parsed.empresa
+                  ? "Sim"
+                  : "Não"
+                : parsed.empresa || "",
+            nome_empresa: parsed.nome_empresa || parsed.company || "",
+            comunicacao: parsed.comunicacao || "",
+            termos: parsed.termos || "",
+          };
 
-            const fullName =
-              parsed.firstname ||
-              parsed.nome ||
-              "";
+          // Split do nome completo em firstName e lastName
+          const fullName = parsed.firstname || parsed.nome || "";
+          const nameParts = fullName.trim().split(" ");
+          const firstName = nameParts.shift() || "";
+          const lastName = nameParts.join(" "); // restante vira sobrenome
 
-            const nameParts = fullName.trim().split(" ");
-            const firstName = nameParts.shift() || "";
-            const lastName = nameParts.join(" ");
-
-            properties.firstname = firstName;
-            properties.lastname = lastName || "";
-          }
+          properties.firstname = firstName;
+          properties.lastname = lastName || "";
         }
       } catch (err) {
         console.warn("Erro ao parsear cadastroData do localStorage:", err);
       }
-    } else {
-      const fallbackEmail = localStorage.getItem("email") || "";
-      const fallbackName = localStorage.getItem("nome") || "";
-      properties = {
-        email: fallbackEmail,
-        firstname: fallbackName,
-      };
     }
 
+    // Adiciona a pontuação do quiz
     properties.pontuacao_quiz = String(totalScore);
 
-    const hubspotPayload = {
-      properties,
-    };
+    console.log("Objeto pronto para envio ao HubSpot:", properties);
 
-    console.log("Objeto pronto para envio ao HubSpot:", hubspotPayload);
-
+    // Salva localmente
     try {
-      localStorage.setItem("cadastroData", JSON.stringify(hubspotPayload));
+      localStorage.setItem("cadastroData", JSON.stringify(properties));
       localStorage.setItem("quizScore", String(totalScore));
     } catch (err) {
       console.warn("Não foi possível salvar no localStorage:", err);
     }
 
-    router.push("/quizFinalizado");
+    // Envia para HubSpot
+    const success = await sendToHubspot(properties);
+    if (success) {
+      router.push("/quizFinalizado");
+    } else {
+      alert("Ocorreu um erro ao enviar seus dados. Tente novamente.");
+    }
   };
 
   const handleBack = () => {
